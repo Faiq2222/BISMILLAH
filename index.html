@@ -9,237 +9,380 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Georgia, "Times New Roman", serif;
     }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(160deg, #0d231c, #1a4033, #0d231c);
-      color: #f7f4ec;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(160deg, #f8f3e6 0%, #e7f1f8 55%, #fdf7ec 100%);
+      color: #1f2d3d;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sparkle {
+      position: fixed;
+      color: rgba(196, 154, 69, 0.45);
+      font-size: 18px;
+      animation: floatSparkle 5s ease-in-out infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .s1 { top: 8%; left: 10%; animation-delay: 0s; }
+    .s2 { top: 15%; right: 12%; animation-delay: 1.2s; font-size: 22px; }
+    .s3 { bottom: 14%; left: 14%; animation-delay: 2.1s; font-size: 20px; }
+    .s4 { bottom: 10%; right: 10%; animation-delay: 0.7s; }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-9px) scale(1.15); opacity: 0.85; }
     }
 
     .card {
       width: 100%;
       max-width: 440px;
-      background: #132c23;
-      border: 1.5px solid #d6b26e;
-      border-radius: 22px;
-      padding: 32px 24px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 2px solid #d9b66a;
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(31, 45, 61, 0.12);
+      position: relative;
+      z-index: 2;
+      animation: cardEnter 0.55s ease-out;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .inner-frame {
+      border: 1px dashed rgba(196, 154, 69, 0.65);
+      border-radius: 20px;
+      padding: 24px 18px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #fffefa 0%, #f6fbff 100%);
     }
 
-    .page {
-      display: none;
-      animation: fadeSlide 0.4s ease;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .bismillah {
-      color: #f2d28e;
-      font-size: 1.18rem;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: #d9b878;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: #fffdf8;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    h2 {
-      font-size: 1.48rem;
-      color: #f2d28e;
+    .badge {
+      display: inline-block;
+      background: #e9f4fc;
+      color: #26547c;
+      border: 1px solid #bfdcf2;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.6px;
       margin-bottom: 14px;
+      font-family: Arial, sans-serif;
+      font-weight: 600;
     }
 
-    p {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: #ece6d9;
+    .bismillah-ar {
+      font-size: 25px;
+      color: #9e7323;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .bismillah-sub {
+      font-size: 13px;
+      color: #6b7280;
+      font-style: italic;
       margin-bottom: 18px;
     }
 
-    .hosts {
-      color: #f2d28e;
-      font-weight: bold;
-      font-size: 1.03rem;
-      margin-bottom: 16px;
+    .little-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff1cf, #dff0fc);
+      border: 2px solid #e3c27a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(196, 154, 69, 0.18);
     }
 
-    .info-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(214, 178, 110, 0.35);
-      border-radius: 14px;
+    .title-small {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #8c651c;
+      margin-bottom: 6px;
+      font-family: Arial, sans-serif;
+    }
+
+    .child-name {
+      font-size: 31px;
+      font-weight: bold;
+      color: #1b365d;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .parents {
+      font-size: 15px;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d9b66a, transparent);
+      margin: 18px 0;
+    }
+
+    .dua-box {
+      background: #fdf9ee;
+      border-left: 3px solid #d4a84f;
+      border-radius: 12px;
       padding: 14px;
-      margin-bottom: 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #374151;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .details-list {
       text-align: left;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
     }
 
-    .info-title {
-      color: #f2d28e;
-      font-weight: bold;
-      font-size: 0.98rem;
-      margin-bottom: 4px;
+    .detail-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14.5px;
     }
 
-    .info-detail {
-      font-size: 0.92rem;
-      color: #f6f2e8;
-      margin-bottom: 0;
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8c651c;
+      font-family: Arial, sans-serif;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      color: #1f2937;
+      font-weight: 600;
     }
 
     .btn-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 12px;
     }
 
-    button, a.btn {
-      display: block;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 13px 18px;
-      border-radius: 999px;
+      border-radius: 14px;
       border: none;
-      font-size: 0.98rem;
-      font-weight: bold;
-      cursor: pointer;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      font-weight: 600;
       text-decoration: none;
-      transition: transform 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    button:active, a.btn:active {
+    .btn:active {
       transform: scale(0.98);
     }
 
     .btn-primary {
-      background: linear-gradient(90deg, #d1a75d, #edd290);
-      color: #10241d;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: #f2d28e;
-      border: 1px solid #d6b26e;
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a338, #b8841c);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(184, 132, 28, 0.22);
     }
 
-    .step-dots {
-      margin-top: 22px;
-      font-size: 0.8rem;
-      color: #c7a970;
-      letter-spacing: 1px;
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: #eef2f7;
+      color: #334155;
+    }
+
+    .step-indicator {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #6b7280;
+      font-family: Arial, sans-serif;
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- Page 1: Cover -->
-    <div class="page active" id="page1">
-      <div class="bismillah">Bismillah-ir-Rahman-ir-Rahim</div>
-      <div class="tag">Bismillah Ceremony</div>
-      <h1>Muhammad Zohan</h1>
-      <p class="hosts">Hosted with Love by Mama Muneeb &amp; Mami Shabina</p>
-      <p>With the blessings of Allah SWT, we warmly invite you to join us in celebrating this special Bismillah milestone of Muhammad Zohan.</p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="goToPage(2)">Open Invitation →</button>
-      </div>
-      <div class="step-dots">Page 1 of 4</div>
+  <div class="sparkle s1">✦</div>
+  <div class="sparkle s2">✧</div>
+  <div class="sparkle s3">✦</div>
+  <div class="sparkle s4">✧</div>
+
+  <main class="card">
+    <div class="inner-frame">
+
+      <!-- Page 1: Cover -->
+      <section id="page-1">
+        <div class="badge">✨ BISMILLAH CEREMONY ✨</div>
+        <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="bismillah-sub">In the name of Allah, the Most Gracious, the Most Merciful</div>
+
+        <div class="little-icon">📖</div>
+
+        <div class="title-small">A New Beginning for</div>
+        <h1 class="child-name">Muhammad Zohan</h1>
+        <p class="parents">Beloved Son of <strong>Muneeb &amp; Shabina</strong></p>
+
+        <div class="divider"></div>
+
+        <p style="font-size: 14px; color: #4b5563; line-height: 1.6; margin-bottom: 18px;">
+          With joyful hearts, we invite you to share in our little champ’s special milestone as he begins his sacred journey of learning.
+        </p>
+
+        <div class="btn-group">
+          <button class="btn btn-gold" onclick="goToPage(2)">Open Invitation →</button>
+        </div>
+
+        <div class="step-indicator">Page 1 of 4</div>
+      </section>
+
+      <!-- Page 2: Blessing & Invitation -->
+      <section id="page-2" class="hidden">
+        <div class="badge">🌸 BLESSINGS &amp; DUA 🌸</div>
+        <div class="little-icon">🌟</div>
+
+        <h2 style="font-size: 23px; color: #1b365d; margin-bottom: 12px;">A Blessed Beginning</h2>
+
+        <div class="dua-box">
+          “May Allah bless little <strong>Muhammad Zohan</strong> with knowledge, wisdom, health, and happiness, making every step of his journey filled with light and grace. Ameen.”
+        </div>
+
+        <p style="font-size: 14px; color: #4b5563; line-height: 1.65; margin-bottom: 18px;">
+          Your presence and warm prayers will make this milestone even more memorable for our family.
+        </p>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="goToPage(3)">View Ceremony Details →</button>
+          <button class="btn btn-soft" onclick="goToPage(1)">← Back</button>
+        </div>
+
+        <div class="step-indicator">Page 2 of 4</div>
+      </section>
+
+      <!-- Page 3: Ceremony Details -->
+      <section id="page-3" class="hidden">
+        <div class="badge">📅 EVENT DETAILS 📅</div>
+        <div class="little-icon">🎈</div>
+
+        <h2 style="font-size: 23px; color: #1b365d; margin-bottom: 14px;">Join Us in Celebration</h2>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <span class="detail-label">Date</span>
+            <span class="detail-value">Monday, January 18, 2027</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Timing</span>
+            <span class="detail-value">8:00 PM</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Venue</span>
+            <span class="detail-value">Chirag Event, Landhi No. 5</span>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-gold" onclick="goToPage(4)">Location &amp; RSVP →</button>
+          <button class="btn btn-soft" onclick="goToPage(2)">← Back</button>
+        </div>
+
+        <div class="step-indicator">Page 3 of 4</div>
+      </section>
+
+      <!-- Page 4: Venue Map & RSVP -->
+      <section id="page-4" class="hidden">
+        <div class="badge">📍 VENUE &amp; RSVP 📍</div>
+        <div class="little-icon">🤍</div>
+
+        <h2 style="font-size: 23px; color: #1b365d; margin-bottom: 8px;">Chirag Event</h2>
+        <p style="font-size: 14.5px; color: #4b5563; margin-bottom: 18px;">
+          Landhi No. 5 • Monday, January 18, 2027 at 8:00 PM
+        </p>
+
+        <div class="btn-group">
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/search/?api=1&query=Chirag+Event+Landhi+No+5+Karachi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Open Google Maps
+          </a>
+
+          <a
+            class="btn btn-whatsapp"
+            href="https://wa.me/923222963201?text=Assalam-o-Alaikum%2C%20we%20will%20join%20Muhammad%20Zohan%27s%20Bismillah%20Ceremony%20InshaAllah!"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 RSVP on WhatsApp (0322-2963201)
+          </a>
+
+          <button class="btn btn-soft" onclick="goToPage(3)">← Back to Details</button>
+          <button class="btn btn-soft" onclick="goToPage(1)">Start From Beginning</button>
+        </div>
+
+        <div class="step-indicator">Page 4 of 4</div>
+      </section>
+
     </div>
-
-    <!-- Page 2: Invitation Message -->
-    <div class="page" id="page2">
-      <div class="tag">Cordial Invitation</div>
-      <h2>A Blessed Beginning</h2>
-      <p>May Allah Almighty bless Muhammad Zohan with faith, knowledge, wisdom, and lifelong joy. Your gracious presence and heartfelt duas mean so much to us.</p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="goToPage(3)">View Ceremony Details →</button>
-        <button class="btn-secondary" onclick="goToPage(1)">← Back</button>
-      </div>
-      <div class="step-dots">Page 2 of 4</div>
-    </div>
-
-    <!-- Page 3: Date, Time & Venue -->
-    <div class="page" id="page3">
-      <div class="tag">Event Schedule</div>
-      <h2>Ceremony Details</h2>
-
-      <div class="info-box">
-        <div class="info-title">Date &amp; Day</div>
-        <p class="info-detail">Monday, January 18, 2027</p>
-      </div>
-
-      <div class="info-box">
-        <div class="info-title">Timing</div>
-        <p class="info-detail">8:00 PM</p>
-      </div>
-
-      <div class="info-box">
-        <div class="info-title">Venue</div>
-        <p class="info-detail">Chirag Event<br />Plot No. 3, Area 36/D, Landhi No. 5, Main Chirag Hotel, Karachi</p>
-      </div>
-
-      <div class="btn-group">
-        <button class="btn-primary" onclick="goToPage(4)">Map &amp; RSVP →</button>
-        <button class="btn-secondary" onclick="goToPage(2)">← Back</button>
-      </div>
-      <div class="step-dots">Page 3 of 4</div>
-    </div>
-
-    <!-- Page 4: Maps & WhatsApp RSVP -->
-    <div class="page" id="page4">
-      <div class="tag">Location &amp; Confirmation</div>
-      <h2>Venue &amp; RSVP</h2>
-      <p><strong>Chirag Event</strong><br />Plot No. 3, Area 36/D, Landhi No. 5, Main Chirag Hotel</p>
-      <div class="btn-group">
-        <a class="btn btn-primary" href="https://maps.google.com/?q=Landhi+No+5+Main+Chirag+Hotel+Karachi" target="_blank" rel="noopener noreferrer">
-          Open Google Maps
-        </a>
-        <a class="btn btn-secondary" href="https://wa.me/923222963201?text=Assalam-o-Alaikum%2C%20InshaAllah%20we%20will%20attend%20Muhammad%20Zohan%27s%20Bismillah%20Ceremony%20on%2018%20January%202027." target="_blank" rel="noopener noreferrer">
-          RSVP on WhatsApp (0322-2963201)
-        </a>
-        <button class="btn-secondary" onclick="goToPage(1)">Start Again</button>
-      </div>
-      <div class="step-dots">Page 4 of 4</div>
-    </div>
-  </div>
+  </main>
 
   <script>
     function goToPage(pageNumber) {
-      const pages = document.querySelectorAll(".page");
-      pages.forEach((p) => p.classList.remove("active"));
-      const target = document.getElementById("page" + pageNumber);
-      if (target) {
-        target.classList.add("active");
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById("page-" + i);
+        if (sec) {
+          sec.classList.toggle("hidden", i !== pageNumber);
+        }
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   </script>
 </body>
