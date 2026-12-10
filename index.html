@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bismillah Ceremony — Muhammad Zohan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0d231c, #1a4033, #0d231c);
+      color: #f7f4ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #132c23;
+      border: 1.5px solid #d6b26e;
+      border-radius: 22px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bismillah {
+      color: #f2d28e;
+      font-size: 1.18rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #d9b878;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #fffdf8;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.48rem;
+      color: #f2d28e;
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #ece6d9;
+      margin-bottom: 18px;
+    }
+
+    .hosts {
+      color: #f2d28e;
+      font-weight: bold;
+      font-size: 1.03rem;
+      margin-bottom: 16px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(214, 178, 110, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .info-title {
+      color: #f2d28e;
+      font-weight: bold;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .info-detail {
+      font-size: 0.92rem;
+      color: #f6f2e8;
+      margin-bottom: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button, a.btn {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    button:active, a.btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #d1a75d, #edd290);
+      color: #10241d;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #f2d28e;
+      border: 1px solid #d6b26e;
+    }
+
+    .step-dots {
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: #c7a970;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Page 1: Cover -->
+    <div class="page active" id="page1">
+      <div class="bismillah">Bismillah-ir-Rahman-ir-Rahim</div>
+      <div class="tag">Bismillah Ceremony</div>
+      <h1>Muhammad Zohan</h1>
+      <p class="hosts">Hosted with Love by Mama Muneeb &amp; Mami Shabina</p>
+      <p>With the blessings of Allah SWT, we warmly invite you to join us in celebrating this special Bismillah milestone of Muhammad Zohan.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToPage(2)">Open Invitation →</button>
+      </div>
+      <div class="step-dots">Page 1 of 4</div>
+    </div>
+
+    <!-- Page 2: Invitation Message -->
+    <div class="page" id="page2">
+      <div class="tag">Cordial Invitation</div>
+      <h2>A Blessed Beginning</h2>
+      <p>May Allah Almighty bless Muhammad Zohan with faith, knowledge, wisdom, and lifelong joy. Your gracious presence and heartfelt duas mean so much to us.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToPage(3)">View Ceremony Details →</button>
+        <button class="btn-secondary" onclick="goToPage(1)">← Back</button>
+      </div>
+      <div class="step-dots">Page 2 of 4</div>
+    </div>
+
+    <!-- Page 3: Date, Time & Venue -->
+    <div class="page" id="page3">
+      <div class="tag">Event Schedule</div>
+      <h2>Ceremony Details</h2>
+
+      <div class="info-box">
+        <div class="info-title">Date &amp; Day</div>
+        <p class="info-detail">Monday, January 18, 2027</p>
+      </div>
+
+      <div class="info-box">
+        <div class="info-title">Timing</div>
+        <p class="info-detail">8:00 PM</p>
+      </div>
+
+      <div class="info-box">
+        <div class="info-title">Venue</div>
+        <p class="info-detail">Chirag Event<br />Plot No. 3, Area 36/D, Landhi No. 5, Main Chirag Hotel, Karachi</p>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToPage(4)">Map &amp; RSVP →</button>
+        <button class="btn-secondary" onclick="goToPage(2)">← Back</button>
+      </div>
+      <div class="step-dots">Page 3 of 4</div>
+    </div>
+
+    <!-- Page 4: Maps & WhatsApp RSVP -->
+    <div class="page" id="page4">
+      <div class="tag">Location &amp; Confirmation</div>
+      <h2>Venue &amp; RSVP</h2>
+      <p><strong>Chirag Event</strong><br />Plot No. 3, Area 36/D, Landhi No. 5, Main Chirag Hotel</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://maps.google.com/?q=Landhi+No+5+Main+Chirag+Hotel+Karachi" target="_blank" rel="noopener noreferrer">
+          Open Google Maps
+        </a>
+        <a class="btn btn-secondary" href="https://wa.me/923222963201?text=Assalam-o-Alaikum%2C%20InshaAllah%20we%20will%20attend%20Muhammad%20Zohan%27s%20Bismillah%20Ceremony%20on%2018%20January%202027." target="_blank" rel="noopener noreferrer">
+          RSVP on WhatsApp (0322-2963201)
+        </a>
+        <button class="btn-secondary" onclick="goToPage(1)">Start Again</button>
+      </div>
+      <div class="step-dots">Page 4 of 4</div>
+    </div>
+  </div>
+
+  <script>
+    function goToPage(pageNumber) {
+      const pages = document.querySelectorAll(".page");
+      pages.forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById("page" + pageNumber);
+      if (target) {
+        target.classList.add("active");
+      }
+    }
+  </script>
+</body>
+</html>
